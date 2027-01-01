@@ -180,3 +180,11 @@ No global ranking is published before there is a reliable collection of comparab
 Inspired by the model-focused engineering approach of [antirez's DwarfStar](https://github.com/antirez/ds4). Inference is performed by [llama.cpp/GGML](https://github.com/ggml-org/llama.cpp), which deserves the performance credit. This package does not include code or weights from either project. Mistral models and quantized distributions carry their own licenses.
 
 MistralFit's original code is MIT licensed. The initial package was developed with AI assistance; hardware validation and performance claims require separate evidence. Official model and backend references were checked on 2026-10-15; see [sources](docs/sources.md).
+## Terminology
+
+A few terms used throughout this project:
+
+- **GGUF** is a file format for storing a model's weights and metadata in one file, designed so a runtime such as llama.cpp can load it directly. A model split across several GGUF files is a sharded model, and every shard has to be present. See the [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md).
+- **Quantization** means storing each weight with fewer bits than the original model used, for example 4 bits instead of 16. The file gets smaller and needs less memory, at some cost to output quality. Names such as Q4_K_M or IQ1_S describe the quantization scheme and size.
+- **Tensor storage** is how the model's weight arrays (tensors) are laid out inside the file, including each tensor's type and size. MistralFit reads this layout to estimate memory use without loading the weights themselves.
+- **CPU/GPU offloading** means moving part of the model's work, usually whole layers, from system memory (CPU) onto the graphics card (GPU). More offloaded layers usually means faster generation, but only as far as the card's memory allows. See the [llama.cpp documentation](https://github.com/ggml-org/llama.cpp) for how offloading is controlled.
